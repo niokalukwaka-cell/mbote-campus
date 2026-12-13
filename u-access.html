@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1b3a">
+<title>U-ACCESS</title>
+<link rel="manifest" href="u-manifest.webmanifest">
+<link rel="icon" href="u-icon-192.png">
+<link rel="apple-touch-icon" href="u-icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="u-style.css">
+</head>
+<body>
+
+<div class="screen" id="s-loading"><div class="spinner" role="status" aria-label="Chargement"></div></div>
+
+<div class="screen center" id="s-gate" hidden>
+  <div class="logo big">
+    <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12"/><path d="M15 12v14a9 9 0 0 0 18 0V12" fill="none" stroke-width="5" stroke-linecap="round"/></svg>
+    <span class="word">U-ACCESS</span>
+  </div>
+  <p class="slogan">Le savoir, la connexion et l'avenir à portée de main.</p>
+  <p>La plateforme des étudiants des universités et instituts supérieurs de la RDC.</p>
+  <p><b>Réservé aux personnes de 18 ans et plus.</b></p>
+  <button class="btn primary" id="yes18" type="button">J'ai 18 ans ou plus</button>
+  <button class="btn ghost" id="no18" type="button">J'ai moins de 18 ans</button>
+  <p class="err" id="refuse" role="status"></p>
+</div>
+
+<div class="screen" id="s-auth" hidden>
+  <div class="center" style="margin-bottom:20px">
+    <div class="logo big">
+      <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12"/><path d="M15 12v14a9 9 0 0 0 18 0V12" fill="none" stroke-width="5" stroke-linecap="round"/></svg>
+      <span class="word">U-ACCESS</span>
+    </div>
+    <p>Connectez-vous pour retrouver votre espace étudiant.</p>
+  </div>
+  <div class="seg" role="group" aria-label="Mode">
+    <button id="modeIn" aria-pressed="true" type="button">Connexion</button>
+    <button id="modeUp" aria-pressed="false" type="button">Créer un compte</button>
+  </div>
+  <form id="authForm">
+    <div class="field"><label for="aEmail">Adresse e-mail</label><input type="email" id="aEmail" autocomplete="email" required></div>
+    <div class="field"><label for="aPass">Mot de passe (6 caractères minimum)</label><input type="password" id="aPass" autocomplete="current-password" minlength="6" required></div>
+    <button class="btn primary block" id="aSubmit" type="submit">Se connecter</button>
+    <p class="err" id="aErr" role="alert"></p>
+    <button class="link" id="aForgot" type="button">Mot de passe oublié ?</button>
+  </form>
+</div>
+
+<div class="screen" id="s-setup" hidden>
+  <h2 style="margin-bottom:6px">Créez votre profil étudiant</h2>
+  <p class="hint" style="margin-bottom:16px">Votre profil sera validé après vérification de votre carte d'étudiant. Seul votre prénom est visible par les autres étudiants.</p>
+  <form id="setupForm">
+    <div id="setupFields"></div>
+    <button class="btn primary block" id="setupSubmit" type="submit">Envoyer pour validation</button>
+    <p class="err" id="setupErr" role="alert"></p>
+  </form>
+  <button class="link" id="setupOut" type="button" style="margin-top:12px">Se déconnecter</button>
+</div>
+
+<div class="screen center" id="s-status" hidden>
+  <div class="logo big">
+    <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12"/><path d="M15 12v14a9 9 0 0 0 18 0V12" fill="none" stroke-width="5" stroke-linecap="round"/></svg>
+  </div>
+  <h2 id="stTitle"></h2>
+  <p id="stText"></p>
+  <button class="btn ghost" id="stOut" type="button">Se déconnecter</button>
+</div>
+
+<div class="app" id="s-main" hidden>
+  <header class="top">
+    <div class="logo">
+      <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12"/><path d="M15 12v14a9 9 0 0 0 18 0V12" fill="none" stroke-width="5" stroke-linecap="round"/></svg>
+      <span class="word">U-ACCESS</span>
+    </div>
+    <span class="tag" id="roleTag" hidden></span>
+  </header>
+
+  <section id="v-home"><div id="homeBody"></div></section>
+
+  <section id="v-meet" hidden>
+    <h2 style="margin-bottom:4px">U-MEET</h2>
+    <p class="hint" style="margin-bottom:14px">Rencontrez des étudiants vérifiés d'autres universités et facultés.</p>
+    <div class="match" id="match" hidden role="status">
+      <h2>Vous êtes connectés !</h2>
+      <p id="matchText"></p>
+      <div class="row">
+        <button class="btn primary" id="matchWrite" type="button">Écrire un message</button>
+        <button class="btn ghost" id="matchClose" type="button">Continuer</button>
+      </div>
+    </div>
+    <div class="two">
+      <div class="field"><label for="fUni">Université</label><select id="fUni"></select></div>
+      <div class="field"><label for="fFac">Faculté</label><select id="fFac"></select></div>
+    </div>
+    <div id="deck"></div>
+  </section>
+
+  <section id="v-msgs" hidden>
+    <h2 style="margin-bottom:12px">Messages</h2>
+    <div id="threads"></div>
+  </section>
+
+  <section id="v-me" hidden>
+    <h2 style="margin-bottom:6px">Mon profil</h2>
+    <p style="margin:0 0 14px"><span class="pill">Profil vérifié</span></p>
+    <form id="editForm">
+      <div id="editFields"></div>
+      <button class="btn primary block" id="editSubmit" type="submit">Enregistrer</button>
+      <p class="err" id="editErr" role="status"></p>
+    </form>
+    <div class="tips">
+      <h3>Pour rester en sécurité</h3>
+      <ul>
+        <li>Première rencontre sur le campus ou dans un lieu public et fréquenté.</li>
+        <li>Prévenez un proche de l'endroit et de l'heure.</li>
+        <li>Méfiez-vous des offres de bourse, de stage ou d'emploi qui demandent de payer d'avance.</li>
+        <li>Ne partagez jamais d'argent, de code mobile money ni vos mots de passe.</li>
+        <li>Utilisez Signaler si un comportement vous gêne.</li>
+      </ul>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+      <button class="btn ghost" id="inviteBtn" type="button">Inviter des camarades</button>
+      <button class="btn ghost" id="logoutBtn" type="button">Se déconnecter</button>
+    </div>
+    <p class="hint" id="meMail" style="margin-top:12px"></p>
+    <pre class="diag" id="diag"></pre>
+  </section>
+
+  <section id="v-admin" class="adm" hidden></section>
+</div>
+
+<nav class="nav" id="nav" aria-label="Navigation principale" hidden>
+  <div id="navIn">
+    <button data-v="home" aria-current="page" type="button">Accueil</button>
+    <button data-v="meet" type="button">U-MEET</button>
+    <button data-v="msgs" type="button">Messages<span class="badge" id="badge" hidden>0</span></button>
+    <button data-v="me" type="button">Profil</button>
+    <button data-v="admin" id="navAdmin" type="button" hidden>Admin</button>
+  </div>
+</nav>
+
+<div class="chat" id="chat" hidden>
+  <div class="chat-head">
+    <button class="btn ghost small" id="chatBack" type="button">Retour</button>
+    <strong id="chatName"></strong>
+    <button class="link" id="chatRep" type="button">Signaler</button>
+  </div>
+  <div class="chat-rep" id="chatRepBox" hidden>
+    <span>Signaler cet étudiant à l'équipe ?</span>
+    <button class="btn danger small" id="chatRepYes" type="button">Signaler</button>
+    <button class="btn ghost small" id="chatRepNo" type="button">Annuler</button>
+  </div>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <form class="chat-form" id="chatForm">
+    <input type="text" id="chatInput" placeholder="Écrivez un message" autocomplete="off" maxlength="1000" aria-label="Message">
+    <button class="btn primary" type="submit">Envoyer</button>
+  </form>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script type="module" src="u-core.js"></script>
+</body>
+</html>
